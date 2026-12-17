@@ -1,0 +1,124 @@
+@model IEnumerable<AJK_ClinicSystem.Models.Appointment>
+@using AJK_ClinicSystem.Models
+@{
+    ViewData["Title"] = "Appointments";
+    string? statusFilter = ViewData["StatusFilter"] as string;
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+    <div>
+        <h2 class="mb-0">Appointments</h2>
+        <p class="text-muted mb-0">View, filter, and manage clinic appointments.</p>
+    </div>
+
+    @if (User.IsInRole(Roles.Patient))
+    {
+        <a class="btn btn-primary" asp-action="Create">
+            <i class="bi bi-calendar-plus"></i> Request Appointment
+        </a>
+    }
+</div>
+
+<!-- Status Filter Tabs + Search Form -->
+<div class="card mb-3">
+    <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+            <div class="btn-group" role="group" aria-label="Status filter">
+                <a class="btn btn-sm @(string.IsNullOrEmpty(statusFilter) ? "btn-primary" : "btn-outline-primary")"
+                   asp-action="Index" asp-route-search="@ViewData["Search"]" asp-route-date="@ViewData["Date"]">All</a>
+                <a class="btn btn-sm @(statusFilter == AppointmentStatus.Pending ? "btn-primary" : "btn-outline-primary")"
+                   asp-action="Index" asp-route-status="@AppointmentStatus.Pending" asp-route-search="@ViewData["Search"]" asp-route-date="@ViewData["Date"]">Pending</a>
+                <a class="btn btn-sm @(statusFilter == AppointmentStatus.Approved ? "btn-primary" : "btn-outline-primary")"
+                   asp-action="Index" asp-route-status="@AppointmentStatus.Approved" asp-route-search="@ViewData["Search"]" asp-route-date="@ViewData["Date"]">Approved</a>
+                <a class="btn btn-sm @(statusFilter == AppointmentStatus.Completed ? "btn-primary" : "btn-outline-primary")"
+                   asp-action="Index" asp-route-status="@AppointmentStatus.Completed" asp-route-search="@ViewData["Search"]" asp-route-date="@ViewData["Date"]">Completed</a>
+                <a class="btn btn-sm @(statusFilter == AppointmentStatus.Cancelled ? "btn-primary" : "btn-outline-primary")"
+                   asp-action="Index" asp-route-status="@AppointmentStatus.Cancelled" asp-route-search="@ViewData["Search"]" asp-route-date="@ViewData["Date"]">Cancelled</a>
+            </div>
+
+            <form method="get" class="d-flex gap-2 flex-wrap">
+                <input type="hidden" name="status" value="@statusFilter" />
+                <input type="text" name="search" value="@ViewData["Search"]" class="form-control form-control-sm" placeholder="Search patient, doctor, or reason" style="min-width: 220px;" />
+                <input type="date" name="date" value="@ViewData["Date"]" class="form-control form-control-sm" />
+                <button type="submit" class="btn btn-sm btn-outline-primary"><i class="bi bi-search"></i> Filter</button>
+                @if (!string.IsNullOrEmpty(statusFilter) || !string.IsNullOrEmpty(ViewData["Search"] as string) || !string.IsNullOrEmpty(ViewData["Date"] as string))
+                {
+                    <a class="btn btn-sm btn-outline-secondary" asp-action="Index">Clear</a>
+                }
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Appointments Table -->
+<div class="card overflow-hidden">
+    @if (Model.Any())
+    {
+        <div class="table-responsive">
+            <table class="table table-clinic table-hover align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Patient</th>
+                        <th>Doctor</th>
+                        <th>Reason</th>
+                        <th>Status</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td class="text-nowrap">@item.AppointmentDate.ToString("yyyy-MM-dd")</td>
+                        <td class="text-nowrap">@item.AppointmentTime.ToString(@"hh\:mm")</td>
+                        <td class="fw-semibold">@(item.Patient?.FullName)</td>
+                        <td>@(item.Doctor?.FullName)</td>
+                        <td>@item.Reason</td>
+                        <td>
+                            <partial name="_StatusBadge" model="item.Status?.StatusName" />
+                        </td>
+                        <td class="text-end text-nowrap">
+                            <a class="btn btn-outline-primary btn-sm" asp-action="Details" asp-route-id="@item.AppointmentId" title="Details">
+                                <i class="bi bi-eye"></i> Details
+                            </a>
+
+                            @if (User.IsInRole(Roles.Staff))
+                            {
+                                @if (item.StatusId == AppointmentStatus.PendingId)
+                                {
+                                    <form asp-action="Approve" asp-route-id="@item.AppointmentId" method="post" class="d-inline">
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit" class="btn btn-success btn-sm">Approve</button>
+                                    </form>
+                                }
+
+                                @if (item.StatusId == AppointmentStatus.PendingId || item.StatusId == AppointmentStatus.ApprovedId)
+                                {
+                                    <a asp-action="Reschedule" asp-route-id="@item.AppointmentId" class="btn btn-warning btn-sm">Reschedule</a>
+                                    <a asp-action="Cancel" asp-route-id="@item.AppointmentId" class="btn btn-danger btn-sm">Cancel</a>
+                                }
+                            }
+
+                            @if (User.IsInRole(Roles.Doctor) && item.StatusId == AppointmentStatus.ApprovedId)
+                            {
+                                <a asp-controller="ConsultationRecords" asp-action="Create" asp-route-appointmentId="@item.AppointmentId" class="btn btn-primary btn-sm">
+                                    Record Consultation
+                                </a>
+                            }
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <div class="empty-state p-4 text-center text-muted">
+            <i class="bi bi-calendar-x fs-2"></i>
+            <p class="mt-2 mb-0">No appointments found.</p>
+        </div>
+    }
+</div>

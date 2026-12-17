@@ -1,0 +1,32 @@
+@model AJK_ClinicSystem.Models.ClinicStaff
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Edit Staff";
+}
+
+<h2>Edit Clinic Staff</h2>
+<div class="row"><div class="col-md-7">
+<div class="card"><div class="card-body">
+<form asp-action="EditStaff" asp-route-id="@Model.StaffId" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <input type="hidden" asp-for="StaffId" />
+    <input type="hidden" asp-for="UserId" />
+
+    <div class="mb-3">
+        <label asp-for="FullName" class="form-label"></label>
+        <input asp-for="FullName" class="form-control" />
+        <span asp-validation-for="FullName" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="PositionId" class="form-label"></label>
+        <select asp-for="PositionId" asp-items="ViewBag.Positions" class="form-select">
+            <option value="">-- Select Position --</option>
+        </select>
+        <span asp-validation-for="PositionId" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Save Changes</button>
+    <a class="btn btn-secondary" asp-action="Staff">Cancel</a>
+</form>
+</div></div>
+</div></div>

@@ -1,0 +1,184 @@
+﻿/* =====================================================================
+   clinic.css  -  our own CSS for the Clinic Appointment and Patient Management System
+   It is loaded AFTER Bootstrap, so it can change Bootstrap's look.
+   To change the whole theme, edit the colors in :root below.
+   ===================================================================== */
+
+:root {
+    --clinic-primary: #0f766e; /* main color (teal) */
+    --clinic-primary-dark: #0b5a54; /* darker teal for hover */
+    --clinic-accent: #0ea5e9; /* light blue accent */
+    --clinic-bg: #f3f8f8; /* page background */
+    --clinic-text: #1e293b;
+    --clinic-muted: #64748b;
+    /* Tell Bootstrap to use our colors and font */
+    --bs-primary: #0f766e;
+    --bs-primary-rgb: 15, 118, 110;
+    --bs-link-color-rgb: 15, 118, 110;
+    --bs-link-hover-color-rgb: 11, 90, 84;
+    --bs-body-color: #1e293b;
+    --bs-body-font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+body {
+    background-color: var(--clinic-bg);
+    color: var(--clinic-text);
+}
+
+h1, h2, h3, h4, h5 {
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+/* ---------- Navigation bar ---------- */
+.clinic-navbar {
+    background: #ffffff;
+    box-shadow: 0 1px 14px rgba(15, 23, 42, 0.08);
+}
+
+    .clinic-navbar .navbar-brand {
+        font-weight: 700;
+        color: var(--clinic-primary-dark);
+    }
+
+        .clinic-navbar .navbar-brand i {
+            color: var(--clinic-primary);
+        }
+
+    .clinic-navbar .nav-link {
+        color: #334155;
+        font-weight: 500;
+    }
+
+        .clinic-navbar .nav-link:hover {
+            color: var(--clinic-primary);
+        }
+
+.clinic-role-badge {
+    background: rgba(15, 118, 110, 0.12);
+    color: var(--clinic-primary-dark);
+    font-weight: 600;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+    border-radius: 10px;
+    font-weight: 500;
+}
+
+.btn-primary {
+    --bs-btn-bg: var(--clinic-primary);
+    --bs-btn-border-color: var(--clinic-primary);
+    --bs-btn-hover-bg: var(--clinic-primary-dark);
+    --bs-btn-hover-border-color: var(--clinic-primary-dark);
+    --bs-btn-active-bg: var(--clinic-primary-dark);
+    --bs-btn-active-border-color: var(--clinic-primary-dark);
+    --bs-btn-disabled-bg: var(--clinic-primary);
+    --bs-btn-disabled-border-color: var(--clinic-primary);
+    --bs-btn-focus-shadow-rgb: 15, 118, 110;
+}
+
+.btn-outline-primary {
+    --bs-btn-color: var(--clinic-primary);
+    --bs-btn-border-color: var(--clinic-primary);
+    --bs-btn-hover-bg: var(--clinic-primary);
+    --bs-btn-hover-border-color: var(--clinic-primary);
+    --bs-btn-active-bg: var(--clinic-primary-dark);
+    --bs-btn-active-border-color: var(--clinic-primary-dark);
+    --bs-btn-focus-shadow-rgb: 15, 118, 110;
+}
+
+/* ---------- Cards, forms, tables ---------- */
+.card {
+    border: 0;
+    border-radius: 16px;
+    box-shadow: 0 4px 22px rgba(15, 23, 42, 0.07);
+}
+
+.form-control, .form-select, .input-group-text {
+    border-radius: 10px;
+    padding: 0.6rem 0.85rem;
+}
+
+.input-group > .form-control {
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+}
+
+.input-group > .input-group-text {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+    background: #f1f5f9;
+    color: var(--clinic-muted);
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--clinic-primary);
+    box-shadow: 0 0 0 0.2rem rgba(15, 118, 110, 0.15);
+}
+
+.form-check-input:checked {
+    background-color: var(--clinic-primary);
+    border-color: var(--clinic-primary);
+}
+
+.table {
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.table-dark {
+    --bs-table-bg: #0f766e;
+    --bs-table-border-color: #0b5a54;
+    --bs-table-striped-bg: #0b5a54;
+}
+
+.alert {
+    border: 0;
+    border-radius: 12px;
+}
+
+/* ---------- Home page ---------- */
+.clinic-hero {
+    background: linear-gradient(135deg, #0f766e 0%, #0ea5e9 100%);
+    color: #ffffff;
+    border-radius: 24px;
+    padding: 4rem 2.5rem;
+}
+
+.hero-icon {
+    font-size: 9rem;
+    opacity: 0.25;
+}
+
+.feature-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+    background: rgba(15, 118, 110, 0.1);
+    color: var(--clinic-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+}
+
+/* ---------- Login page ---------- */
+.login-wrap {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.login-side {
+    background: linear-gradient(160deg, #0f766e 0%, #0ea5e9 100%);
+    color: #ffffff;
+}
+
+    .login-side .login-logo {
+        font-size: 3.5rem;
+    }
+
+/* ---------- Footer ---------- */
+.clinic-footer {
+    color: var(--clinic-muted);
+}

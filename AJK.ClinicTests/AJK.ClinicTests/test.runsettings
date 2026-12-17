@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RunSettings>
+  <!-- Run one test at a time -->
+  <NUnit>
+    <NumberOfTestWorkers>1</NumberOfTestWorkers>
+  </NUnit>
+
+  <Playwright>
+    <BrowserName>chromium</BrowserName>
+    <!-- How long a check waits for the page to show the expected result (milliseconds) -->
+    <ExpectTimeout>10000</ExpectTimeout>
+    <LaunchOptions>
+      <!-- false = you can watch the browser -->
+      <Headless>false</Headless>
+      <!-- Pause after every action, in milliseconds. 600 = a steady, watchable pace.
+           Lower it (for example 300) to go faster, raise it (for example 1000) to go slower. -->
+      <SlowMo>600</SlowMo>
+    </LaunchOptions>
+  </Playwright>
+</RunSettings>

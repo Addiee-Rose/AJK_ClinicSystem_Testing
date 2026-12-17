@@ -1,0 +1,50 @@
+@model IEnumerable<AJK_ClinicSystem.Models.Patient>
+@{
+    ViewData["Title"] = "Patients";
+}
+
+<div class="page-header d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
+    <form method="get" class="d-flex gap-2">
+        <input name="search" value="@ViewData["Search"]" class="form-control" placeholder="Search name, phone, or address" style="min-width:240px" />
+        <button type="submit" class="btn btn-outline-primary"><i class="bi bi-search"></i></button>
+        @if (!string.IsNullOrEmpty(ViewData["Search"] as string))
+        {
+            <a class="btn btn-outline-secondary" asp-action="Index">Clear</a>
+        }
+    </form>
+    <a class="btn btn-primary" asp-action="Create"><i class="bi bi-person-plus"></i> Add Patient</a>
+</div>
+
+<div class="card overflow-hidden">
+    @if (Model.Any())
+    {
+        <div class="table-responsive">
+            <table class="table table-clinic table-hover align-middle mb-0">
+                <thead>
+                    <tr><th>Name</th><th>Birth Date</th><th>Gender</th><th>Contact</th><th>Address</th><th class="text-end">Actions</th></tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="fw-semibold">@item.FullName</td>
+                            <td>@item.BirthDate.ToString("yyyy-MM-dd")</td>
+                            <td>@(item.Gender?.GenderName)</td>
+                            <td>@item.ContactNumber</td>
+                            <td>@item.Address</td>
+                            <td class="text-end text-nowrap">
+                                <a class="btn btn-outline-primary btn-sm" asp-action="Details" asp-route-id="@item.PatientId" title="Details"><i class="bi bi-eye"></i></a>
+                                <a class="btn btn-outline-secondary btn-sm" asp-action="Edit" asp-route-id="@item.PatientId" title="Edit"><i class="bi bi-pencil"></i></a>
+                                <a class="btn btn-outline-danger btn-sm" asp-action="Delete" asp-route-id="@item.PatientId" title="Delete"><i class="bi bi-trash3"></i></a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <div class="empty-state"><i class="bi bi-people"></i><p class="mt-2 mb-0">No patients found.</p></div>
+    }
+</div>

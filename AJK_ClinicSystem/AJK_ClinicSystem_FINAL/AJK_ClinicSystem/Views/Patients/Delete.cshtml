@@ -1,0 +1,22 @@
+@model AJK_ClinicSystem.Models.Patient
+@{
+    ViewData["Title"] = "Delete Patient";
+}
+
+<div class="row"><div class="col-xl-7">
+<div class="card">
+    <div class="card-body">
+        <div class="alert alert-warning d-flex align-items-center"><i class="bi bi-exclamation-triangle-fill me-2"></i><div>Delete this patient? Their login account will be removed too. This cannot be undone.</div></div>
+        <dl class="row mb-4">
+            <dt class="col-sm-4 text-muted fw-normal">Full name</dt><dd class="col-sm-8">@Model.FullName</dd>
+            <dt class="col-sm-4 text-muted fw-normal">Birth date</dt><dd class="col-sm-8">@Model.BirthDate.ToString("yyyy-MM-dd")</dd>
+            <dt class="col-sm-4 text-muted fw-normal">Contact number</dt><dd class="col-sm-8">@Model.ContactNumber</dd>
+        </dl>
+        <form asp-action="Delete" method="post" class="d-flex gap-2">
+            <input type="hidden" name="id" value="@Model.PatientId" />
+            <button type="submit" class="btn btn-danger"><i class="bi bi-trash3"></i> Yes, delete</button>
+            <a class="btn btn-outline-secondary" asp-action="Index">Cancel</a>
+        </form>
+    </div>
+</div>
+</div></div>

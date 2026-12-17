@@ -1,0 +1,53 @@
+@model AJK_ClinicSystem.Models.Doctor
+@{
+    ViewData["Title"] = "My Schedule";
+}
+
+<div class="card mb-4">
+    <div class="card-body d-flex flex-wrap align-items-center gap-4">
+        <span class="avatar" style="width:64px;height:64px;font-size:1.8rem;"><i class="bi bi-person-badge-fill"></i></span>
+        <div>
+            <div class="fs-5 fw-semibold">@Model.FullName</div>
+            <div class="text-muted">@(Model.Specialization?.SpecializationName)</div>
+        </div>
+        <div class="ms-md-auto small">
+            <div class="mb-1"><i class="bi bi-calendar-week text-muted me-2"></i>@Model.AvailableDays</div>
+            <div><i class="bi bi-clock text-muted me-2"></i>@(Model.StartTime.ToString("hh\\:mm")) - @(Model.EndTime.ToString("hh\\:mm"))</div>
+        </div>
+    </div>
+</div>
+
+<div class="card overflow-hidden">
+    <div class="card-header"><i class="bi bi-calendar2-check me-2"></i>My appointments</div>
+    @if (Model.Appointments == null || !Model.Appointments.Any())
+    {
+        <div class="empty-state"><i class="bi bi-calendar-x"></i><p class="mt-2 mb-0">No appointments yet.</p></div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-clinic table-hover align-middle">
+                <thead><tr><th>Date</th><th>Time</th><th>Patient</th><th>Reason</th><th>Status</th><th class="text-end">Actions</th></tr></thead>
+                <tbody>
+                @foreach (var a in Model.Appointments.OrderBy(x => x.AppointmentDate).ThenBy(x => x.AppointmentTime))
+                {
+                    <tr>
+                        <td>@a.AppointmentDate.ToString("yyyy-MM-dd")</td>
+                        <td>@(a.AppointmentTime.ToString("hh\\:mm"))</td>
+                        <td>@(a.Patient?.FullName)</td>
+                        <td>@a.Reason</td>
+                        <td><partial name="_StatusBadge" model="a.Status?.StatusName" /></td>
+                        <td class="text-end text-nowrap">
+                            <a class="btn btn-outline-primary btn-sm" asp-controller="Appointments" asp-action="Details" asp-route-id="@a.AppointmentId" title="Details"><i class="bi bi-eye"></i></a>
+                            @if (a.StatusId == AppointmentStatus.ApprovedId)
+                            {
+                                <a class="btn btn-primary btn-sm" asp-controller="ConsultationRecords" asp-action="Create" asp-route-appointmentId="@a.AppointmentId"><i class="bi bi-journal-plus"></i> Add record</a>
+                            }
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

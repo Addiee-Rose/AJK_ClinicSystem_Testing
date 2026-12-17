@@ -1,0 +1,24 @@
+@model AJK_ClinicSystem.Models.Appointment
+@{
+    ViewData["Title"] = "Cancel Appointment";
+}
+
+<div class="row"><div class="col-xl-7">
+<div class="card">
+    <div class="card-body">
+        <div class="alert alert-warning d-flex align-items-center"><i class="bi bi-exclamation-triangle-fill me-2"></i><div>Cancel this appointment? The patient will see it as Cancelled.</div></div>
+        <dl class="row mb-4">
+            <dt class="col-sm-4 text-muted fw-normal">Patient</dt><dd class="col-sm-8">@(Model.Patient?.FullName)</dd>
+            <dt class="col-sm-4 text-muted fw-normal">Doctor</dt><dd class="col-sm-8">@(Model.Doctor?.FullName)</dd>
+            <dt class="col-sm-4 text-muted fw-normal">Date</dt><dd class="col-sm-8">@Model.AppointmentDate.ToString("yyyy-MM-dd")</dd>
+            <dt class="col-sm-4 text-muted fw-normal">Time</dt><dd class="col-sm-8">@(Model.AppointmentTime.ToString("hh\\:mm"))</dd>
+            <dt class="col-sm-4 text-muted fw-normal">Status</dt><dd class="col-sm-8"><partial name="_StatusBadge" model="Model.Status?.StatusName" /></dd>
+        </dl>
+        <form asp-action="Cancel" method="post" class="d-flex gap-2">
+            <input type="hidden" name="id" value="@Model.AppointmentId" />
+            <button type="submit" class="btn btn-danger"><i class="bi bi-x-circle"></i> Yes, cancel it</button>
+            <a class="btn btn-outline-secondary" asp-action="Index">Go back</a>
+        </form>
+    </div>
+</div>
+</div></div>

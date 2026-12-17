@@ -1,0 +1,51 @@
+@model IEnumerable<AJK_ClinicSystem.Models.Doctor>
+@{
+    ViewData["Title"] = "Doctors";
+}
+
+<p class="text-muted mb-3">Doctor profiles, specializations, and availability.</p>
+
+<div class="page-header d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+    <form method="get" class="d-flex gap-2">
+        <input name="search" value="@ViewData["Search"]" class="form-control" placeholder="Search by name or specialization" style="min-width:260px" />
+        <button type="submit" class="btn btn-outline-primary"><i class="bi bi-search"></i></button>
+        @if (!string.IsNullOrEmpty(ViewData["Search"] as string))
+        {
+            <a class="btn btn-outline-secondary" asp-action="Index">Clear</a>
+        }
+    </form>
+    <a class="btn btn-primary" asp-action="Create"><i class="bi bi-person-plus"></i> Add Doctor</a>
+</div>
+
+@if (Model.Any())
+{
+    <div class="row g-4">
+        @foreach (var item in Model)
+        {
+            <div class="col-md-6 col-xl-4">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center gap-3 mb-3">
+                            <span class="avatar" style="width:52px;height:52px;font-size:1.4rem;"><i class="bi bi-person-badge-fill"></i></span>
+                            <div>
+                                <div class="fw-semibold">@item.FullName</div>
+                                <div class="text-muted small">@(item.Specialization?.SpecializationName)</div>
+                            </div>
+                        </div>
+                        <div class="small mb-1"><i class="bi bi-calendar-week text-muted me-2"></i>@item.AvailableDays</div>
+                        <div class="small"><i class="bi bi-clock text-muted me-2"></i>@(item.StartTime.ToString("hh\\:mm")) - @(item.EndTime.ToString("hh\\:mm"))</div>
+                    </div>
+                    <div class="card-footer bg-transparent d-flex gap-2">
+                        <a class="btn btn-outline-primary btn-sm" asp-action="Details" asp-route-id="@item.DoctorId"><i class="bi bi-eye"></i> Details</a>
+                        <a class="btn btn-outline-secondary btn-sm" asp-action="Edit" asp-route-id="@item.DoctorId"><i class="bi bi-pencil"></i> Edit</a>
+                        <a class="btn btn-outline-danger btn-sm ms-auto" asp-action="Delete" asp-route-id="@item.DoctorId" title="Delete"><i class="bi bi-trash3"></i></a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
+else
+{
+    <div class="card"><div class="empty-state"><i class="bi bi-person-badge"></i><p class="mt-2 mb-0">No doctors found.</p></div></div>
+}

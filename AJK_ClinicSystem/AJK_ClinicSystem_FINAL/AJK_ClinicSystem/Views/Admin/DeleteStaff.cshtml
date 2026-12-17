@@ -1,0 +1,21 @@
+@model AJK_ClinicSystem.Models.ClinicStaff
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Delete Staff";
+}
+
+<h2>Delete Clinic Staff</h2>
+<div class="alert alert-warning">Are you sure you want to delete this staff member? This also removes the login account.</div>
+
+<div class="card mb-3"><div class="card-body">
+    <dl class="row mb-0">
+        <dt class="col-sm-3">Full Name</dt><dd class="col-sm-9">@Model.FullName</dd>
+        <dt class="col-sm-3">Position</dt><dd class="col-sm-9">@(Model.Position?.PositionName)</dd>
+    </dl>
+</div></div>
+
+<form asp-action="DeleteStaff" method="post">
+    <input type="hidden" name="id" value="@Model.StaffId" />
+    <button type="submit" class="btn btn-danger">Yes, delete</button>
+    <a class="btn btn-secondary" asp-action="Staff">Cancel</a>
+</form>

@@ -1,0 +1,57 @@
+@model AJK_ClinicSystem.Models.Patient
+@{
+    ViewData["Title"] = "Edit Patient";
+}
+
+<div class="page-header d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
+    <p class="text-muted mb-0">Fields marked with <span class="text-danger">*</span> are required.</p>
+    <a class="btn btn-outline-secondary" asp-action="Index"><i class="bi bi-arrow-left"></i> Back to list</a>
+</div>
+
+<div class="row"><div class="col-xl-8">
+<div class="card">
+    <div class="card-header"><i class="bi bi-pencil-square me-2"></i>Edit patient</div>
+    <div class="card-body">
+    <form asp-action="Edit" asp-route-id="@Model.PatientId" method="post" class="row g-3">
+        <div asp-validation-summary="ModelOnly" class="col-12 alert alert-danger py-2 mb-0"></div>
+        <input type="hidden" asp-for="PatientId" />
+        <input type="hidden" asp-for="UserId" />
+        <div class="col-md-6">
+            <label asp-for="FullName" class="form-label required"></label>
+            <input asp-for="FullName" class="form-control" />
+            <span asp-validation-for="FullName" class="text-danger small"></span>
+        </div>
+        <div class="col-md-6">
+            <label asp-for="BirthDate" class="form-label required"></label>
+            <input asp-for="BirthDate" type="date" class="form-control" max="@(DateTime.Today.ToString("yyyy-MM-dd"))" />
+            <span asp-validation-for="BirthDate" class="text-danger small"></span>
+        </div>
+        <div class="col-md-6">
+            <label asp-for="GenderId" class="form-label required"></label>
+            <select asp-for="GenderId" asp-items="ViewBag.Genders" class="form-select">
+                <option value="">-- Select Gender --</option>
+            </select>
+            <span asp-validation-for="GenderId" class="text-danger small"></span>
+        </div>
+        <div class="col-md-6">
+            <label asp-for="ContactNumber" class="form-label required"></label>
+            <input asp-for="ContactNumber" class="form-control" />
+            <span asp-validation-for="ContactNumber" class="text-danger small"></span>
+        </div>
+        <div class="col-12">
+            <label asp-for="Address" class="form-label required"></label>
+            <input asp-for="Address" class="form-control" />
+            <span asp-validation-for="Address" class="text-danger small"></span>
+        </div>
+        <div class="col-12 d-flex gap-2 pt-2">
+            <button type="submit" class="btn btn-primary"><i class="bi bi-check2-circle"></i> Save changes</button>
+            <a class="btn btn-outline-secondary" asp-action="Index">Cancel</a>
+        </div>
+    </form>
+    </div>
+</div>
+</div></div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

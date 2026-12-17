@@ -1,0 +1,22 @@
+@model AJK_ClinicSystem.Models.Doctor
+@{
+    ViewData["Title"] = "Doctor Details";
+}
+
+<div class="row"><div class="col-xl-8">
+<div class="card">
+    <div class="card-body">
+        <dl class="row mb-0">
+            <dt class="col-sm-4 text-muted fw-normal">Full name</dt><dd class="col-sm-8">@Model.FullName</dd>
+            <dt class="col-sm-4 text-muted fw-normal">Specialization</dt><dd class="col-sm-8">@(Model.Specialization?.SpecializationName)</dd>
+            <dt class="col-sm-4 text-muted fw-normal">Available days</dt><dd class="col-sm-8">@Model.AvailableDays</dd>
+            <dt class="col-sm-4 text-muted fw-normal">Hours</dt><dd class="col-sm-8">@(Model.StartTime.ToString("hh\\:mm")) - @(Model.EndTime.ToString("hh\\:mm"))</dd>
+            <dt class="col-sm-4 text-muted fw-normal">Login email</dt><dd class="col-sm-8">@(Model.User?.Email)</dd>
+        </dl>
+    </div>
+</div>
+<div class="mt-3 d-flex gap-2">
+    <a class="btn btn-primary" asp-action="Edit" asp-route-id="@Model.DoctorId"><i class="bi bi-pencil"></i> Edit</a>
+    <a class="btn btn-outline-secondary" asp-action="Index"><i class="bi bi-arrow-left"></i> Back to list</a>
+</div>
+</div></div>

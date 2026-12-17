@@ -1,0 +1,26 @@
+@model AJK_ClinicSystem.Models.ConsultationRecord
+@{
+    ViewData["Title"] = "Consultation Record";
+}
+
+<div class="row"><div class="col-xl-8">
+<div class="card">
+    <div class="card-header"><i class="bi bi-file-medical me-2"></i>Consultation on @Model.ConsultationDate.ToString("MMMM d, yyyy")</div>
+    <div class="card-body">
+        <dl class="row mb-0">
+            <dt class="col-sm-4 text-muted fw-normal">Patient</dt><dd class="col-sm-8">@(Model.Appointment?.Patient?.FullName)</dd>
+            <dt class="col-sm-4 text-muted fw-normal">Doctor</dt><dd class="col-sm-8">@(Model.Appointment?.Doctor?.FullName)</dd>
+            <dt class="col-sm-4 text-muted fw-normal">Diagnosis</dt><dd class="col-sm-8">@Model.Diagnosis</dd>
+            <dt class="col-sm-4 text-muted fw-normal">Treatment notes</dt><dd class="col-sm-8" style="white-space:pre-line;">@Model.TreatmentNotes</dd>
+        </dl>
+    </div>
+</div>
+
+<div class="mt-3 d-flex gap-2">
+    @if (User.IsInRole("Doctor"))
+    {
+        <a class="btn btn-primary" asp-action="Edit" asp-route-id="@Model.RecordId"><i class="bi bi-pencil"></i> Edit</a>
+    }
+    <a class="btn btn-outline-secondary" asp-action="Index"><i class="bi bi-arrow-left"></i> Back to list</a>
+</div>
+</div></div>

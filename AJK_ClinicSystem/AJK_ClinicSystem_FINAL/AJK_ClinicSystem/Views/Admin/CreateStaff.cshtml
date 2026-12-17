@@ -1,0 +1,48 @@
+@model AJK_ClinicSystem.ViewModels.StaffCreateViewModel
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Add Staff";
+}
+
+<h2>Add Clinic Staff</h2>
+<div class="row"><div class="col-md-7">
+<div class="card"><div class="card-body">
+<form asp-action="CreateStaff" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <h5>Login account</h5>
+    <div class="mb-3">
+        <label asp-for="Email" class="form-label"></label>
+        <input asp-for="Email" class="form-control" />
+        <span asp-validation-for="Email" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Password" class="form-label"></label>
+        <input asp-for="Password" class="form-control" />
+        <span asp-validation-for="Password" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="ConfirmPassword" class="form-label"></label>
+        <input asp-for="ConfirmPassword" class="form-control" />
+        <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+    </div>
+
+    <h5 class="mt-4">Staff details</h5>
+    <div class="mb-3">
+        <label asp-for="FullName" class="form-label"></label>
+        <input asp-for="FullName" class="form-control" />
+        <span asp-validation-for="FullName" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="PositionId" class="form-label"></label>
+        <select asp-for="PositionId" asp-items="ViewBag.Positions" class="form-select">
+            <option value="">-- Select Position --</option>
+        </select>
+        <span asp-validation-for="PositionId" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Save</button>
+    <a class="btn btn-secondary" asp-action="Staff">Cancel</a>
+</form>
+</div></div>
+</div></div>

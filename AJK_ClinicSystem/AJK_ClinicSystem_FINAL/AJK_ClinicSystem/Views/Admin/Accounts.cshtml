@@ -1,0 +1,39 @@
+@model IEnumerable<AJK_ClinicSystem.Models.UserAccount>
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "User Accounts";
+}
+
+<div class="d-flex justify-content-end mb-3">
+    <form method="get" class="d-flex gap-2">
+        <input name="search" value="@ViewData["Search"]" class="form-control" placeholder="Search email or role" />
+        <button type="submit" class="btn btn-outline-primary"><i class="bi bi-search"></i></button>
+        @if (!string.IsNullOrEmpty(ViewData["Search"] as string))
+        {
+            <a class="btn btn-outline-secondary" asp-action="Accounts">Clear</a>
+        }
+    </form>
+</div>
+
+<table class="table table-striped table-hover bg-white">
+    <thead class="table-dark">
+        <tr><th>Email</th><th>Role</th><th></th></tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Email</td>
+                <td>@(item.Role?.RoleName)</td>
+                <td class="text-end">
+                    <a class="btn btn-sm btn-warning" asp-action="ResetPassword" asp-route-id="@item.UserId">Reset Password</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@if (!Model.Any())
+{
+    <p class="text-muted">No accounts found.</p>
+}

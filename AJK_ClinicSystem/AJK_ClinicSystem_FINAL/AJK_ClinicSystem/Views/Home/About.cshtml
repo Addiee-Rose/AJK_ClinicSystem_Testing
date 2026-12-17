@@ -1,0 +1,116 @@
+@{
+    ViewData["Title"] = "About / Contact";
+}
+
+<div class="row g-4">
+    <div class="col-lg-7">
+        <div class="card h-100">
+            <div class="card-header"><i class="bi bi-info-circle me-2"></i>About the system</div>
+            <div class="card-body">
+                <p>ClinicSystem is a web application for a clinic. It manages patient records, doctor profiles and schedules,
+                   appointments, and consultation records in one place.</p>
+                <ul class="mb-0">
+                    <li>Patients request appointments and follow their status.</li>
+                    <li>Clinic staff manage patients, doctors, and appointments.</li>
+                    <li>Doctors record consultations; records are private to the people allowed to see them.</li>
+                    <li>Administrators manage staff accounts and view clinic statistics.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-5">
+        <div class="card h-100">
+            <div class="card-header"><i class="bi bi-people me-2"></i>Developers</div>
+            <div class="card-body">
+                <p class="mb-3"><strong>Group AJK</strong><br /><span class="text-muted">University of Cebu - Banilad Campus</span></p>
+                <ul class="list-unstyled mb-3">
+                    <li class="mb-2"><i class="bi bi-person-circle me-2 text-muted"></i>Joannie Marie Alcujeres - QA / Front-End Developer</li>
+                    <li class="mb-2"><i class="bi bi-person-circle me-2 text-muted"></i>Gweneth Kelly C. Cabanig - Database Administrator / Technical Writer</li>
+                    <li class="mb-0"><i class="bi bi-person-circle me-2 text-muted"></i>Adrian Louis C. Rosal - Project Manager / Front-End Developer / Back-End Developer</li>
+                </ul>
+                <div class="text-muted small">Course: IT-ELDNET1 (.NET Programming 1) Final Project</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card mt-4">
+    <div class="card-header"><i class="bi bi-chat-dots me-2"></i>Ask the Clinic Assistant (AI)</div>
+    <div class="card-body">
+        <div id="chatLog" class="mb-3" style="max-height:320px; overflow-y:auto;">
+            <div class="d-flex mb-2">
+                <div class="bg-light rounded-3 p-2 small" style="max-width:85%;">
+                    Hi! Ask me about our doctors, their schedules, or how to request an appointment.
+                </div>
+            </div>
+        </div>
+
+        <div class="d-flex flex-wrap gap-2 mb-3">
+            <button type="button" class="btn btn-outline-primary btn-sm chat-chip">Which doctors are available?</button>
+            <button type="button" class="btn btn-outline-primary btn-sm chat-chip">What days is the pediatrician available?</button>
+            <button type="button" class="btn btn-outline-primary btn-sm chat-chip">How do I request an appointment?</button>
+        </div>
+
+        <form id="chatForm" class="d-flex gap-2">
+            <input id="chatInput" class="form-control" maxlength="200" placeholder="Type your question..." autocomplete="off" />
+            <button type="submit" class="btn btn-primary"><i class="bi bi-send"></i></button>
+        </form>
+        <div class="form-text mt-2">AI answers can be wrong and are not medical advice. Do not type personal details.</div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        const log = document.getElementById("chatLog");
+
+        // Adds one chat bubble to the log and returns it
+        function addMessage(text, who) {
+            const row = document.createElement("div");
+            row.className = "d-flex mb-2 " + (who === "user" ? "justify-content-end" : "");
+
+            const bubble = document.createElement("div");
+            bubble.className = "rounded-3 p-2 small " + (who === "user" ? "bg-primary text-white" : "bg-light");
+            bubble.style.maxWidth = "85%";
+            bubble.style.whiteSpace = "pre-line";
+            bubble.textContent = text;   // textContent keeps the page safe from injected HTML
+
+            row.appendChild(bubble);
+            log.appendChild(row);
+            log.scrollTop = log.scrollHeight;
+            return bubble;
+        }
+
+        // Sends the question to the server (AJAX) and shows the answer
+        async function ask(question) {
+            addMessage(question, "user");
+            const waiting = addMessage("Thinking...", "bot");
+
+            try {
+                const response = await fetch("/Home/AskClinic?question=" + encodeURIComponent(question));
+
+                if (response.status === 429) {
+                    waiting.textContent = "You are asking too fast. Please wait a moment and try again.";
+                    return;
+                }
+
+                const data = await response.json();
+                waiting.textContent = data.answer;
+            } catch (e) {
+                waiting.textContent = "Sorry, something went wrong. Please try again.";
+            }
+        }
+
+        document.getElementById("chatForm").addEventListener("submit", function (e) {
+            e.preventDefault();
+            const input = document.getElementById("chatInput");
+            const question = input.value.trim();
+            if (question === "") return;
+            input.value = "";
+            ask(question);
+        });
+
+        document.querySelectorAll(".chat-chip").forEach(function (button) {
+            button.addEventListener("click", function () { ask(button.textContent); });
+        });
+    </script>
+}
