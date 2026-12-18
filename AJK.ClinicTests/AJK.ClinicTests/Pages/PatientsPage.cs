@@ -10,7 +10,7 @@ public class PatientsPage : BasePage
     private ILocator ConfirmPasswordInput => Page.Locator("#ConfirmPassword");
     private ILocator FullNameInput => Page.Locator("#FullName");
     private ILocator BirthDateInput => Page.Locator("#BirthDate");
-    private ILocator GenderDropdown => Page.Locator("#Gender");
+    private ILocator GenderDropdown => Page.Locator("#GenderId");
     private ILocator ContactNumberInput => Page.Locator("#ContactNumber");
     private ILocator AddressInput => Page.Locator("#Address");
     private ILocator SavePatientButton => Page.GetByRole(AriaRole.Button, new() { Name = "Save patient" });

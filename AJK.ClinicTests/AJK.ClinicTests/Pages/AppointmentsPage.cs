@@ -21,24 +21,24 @@ public class AppointmentsPage : BasePage
 
     public async Task ClickApproveAsync(string reason)
     {
-        await RowFor(reason).GetByTitle("Approve").ClickAsync();
+        await RowFor(reason).GetByRole(AriaRole.Button, new() { Name = "Approve" }).ClickAsync();
     }
 
     public async Task ClickRescheduleAsync(string reason)
     {
-        await RowFor(reason).GetByTitle("Reschedule").ClickAsync();
+        await RowFor(reason).GetByRole(AriaRole.Link, new() { Name = "Reschedule" }).ClickAsync();
     }
 
-    // Doctor only: the "Add record" button shows on Approved appointments
+    // Doctor only: the "Record Consultation" button shows on Approved appointments
     public async Task ClickAddRecordAsync(string reason)
     {
-        await RowFor(reason).GetByRole(AriaRole.Link, new() { Name = "Add record" }).ClickAsync();
+        await RowFor(reason).GetByRole(AriaRole.Link, new() { Name = "Record Consultation" }).ClickAsync();
     }
 
     // Opens the cancel page of the row and confirms
     public async Task CancelAppointmentAsync(string reason)
     {
-        await RowFor(reason).GetByTitle("Cancel").ClickAsync();
+        await RowFor(reason).GetByRole(AriaRole.Link, new() { Name = "Cancel" }).ClickAsync();
         await ConfirmCancelAsync();
     }
 
