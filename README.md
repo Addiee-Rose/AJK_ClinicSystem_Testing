@@ -50,12 +50,12 @@ In compliance with repository security guidelines, no account credentials are st
 PowerShell example:
 powershell
 $env:CLINIC_BASE_URL="http://localhost:5067"
-$env:CLINIC_STAFF_EMAIL="staff@clinic.test"
-$env:CLINIC_STAFF_PASSWORD="YourStaffPassword"
-$env:CLINIC_PATIENT_EMAIL="patient@clinic.test"
-$env:CLINIC_PATIENT_PASSWORD="YourPatientPassword"
-$env:CLINIC_DOCTOR_EMAIL="doctor@clinic.test"
-$env:CLINIC_DOCTOR_PASSWORD="YourDoctorPassword"
+$env:CLINIC_STAFF_EMAIL="staff1@clinic.test"
+$env:CLINIC_STAFF_PASSWORD="Clinic@123"
+$env:CLINIC_PATIENT_EMAIL="patient1@clinic.test"
+$env:CLINIC_PATIENT_PASSWORD="Clinic@123"
+$env:CLINIC_DOCTOR_EMAIL="doctor1@clinic.test"
+$env:CLINIC_DOCTOR_PASSWORD="Clinic@123"
 $env:CLINIC_DOCTOR_NAME="Maria Santos"
 Use code with caution.
 
