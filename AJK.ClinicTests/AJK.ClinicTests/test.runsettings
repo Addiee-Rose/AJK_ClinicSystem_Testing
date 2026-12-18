@@ -1,20 +1,33 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RunSettings>
-  <!-- Run one test at a time -->
-  <NUnit>
-    <NumberOfTestWorkers>1</NumberOfTestWorkers>
-  </NUnit>
+	<!-- Run one test at a time -->
+	<NUnit>
+		<NumberOfTestWorkers>1</NumberOfTestWorkers>
+	</NUnit>
 
-  <Playwright>
-    <BrowserName>chromium</BrowserName>
-    <!-- How long a check waits for the page to show the expected result (milliseconds) -->
-    <ExpectTimeout>10000</ExpectTimeout>
-    <LaunchOptions>
-      <!-- false = you can watch the browser -->
-      <Headless>false</Headless>
-      <!-- Pause after every action, in milliseconds. 600 = a steady, watchable pace.
+	<RunConfiguration>
+		<EnvironmentVariables>
+			<CLINIC_BASE_URL>http://localhost:5067</CLINIC_BASE_URL>
+			<CLINIC_STAFF_EMAIL>staff1@clinic.test</CLINIC_STAFF_EMAIL>
+			<CLINIC_STAFF_PASSWORD>Clinic@123</CLINIC_STAFF_PASSWORD>
+			<CLINIC_PATIENT_EMAIL>patient1@clinic.test</CLINIC_PATIENT_EMAIL>
+			<CLINIC_PATIENT_PASSWORD>Clinic@123</CLINIC_PATIENT_PASSWORD>
+			<CLINIC_DOCTOR_EMAIL>doctor1@clinic.test</CLINIC_DOCTOR_EMAIL>
+			<CLINIC_DOCTOR_PASSWORD>Clinic@123</CLINIC_DOCTOR_PASSWORD>
+			<CLINIC_DOCTOR_NAME>Maria Santos</CLINIC_DOCTOR_NAME>
+		</EnvironmentVariables>
+	</RunConfiguration>
+
+	<Playwright>
+		<BrowserName>chromium</BrowserName>
+		<!-- How long a check waits for the page to show the expected result (milliseconds) -->
+		<ExpectTimeout>10000</ExpectTimeout>
+		<LaunchOptions>
+			<!-- false = you can watch the browser -->
+			<Headless>false</Headless>
+			<!-- Pause after every action, in milliseconds. 600 = a steady, watchable pace.
            Lower it (for example 300) to go faster, raise it (for example 1000) to go slower. -->
-      <SlowMo>600</SlowMo>
-    </LaunchOptions>
-  </Playwright>
+			<SlowMo>0</SlowMo>
+		</LaunchOptions>
+	</Playwright>
 </RunSettings>
